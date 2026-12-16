@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 11 • Texture mapping</title>
+  <style>
+    body { margin: 0; background: black }
+    canvas { display: block }
+    nav { position: fixed; top: 16px; left: 16px; display: flex; gap: 4px; font: 14px system-ui }
+    a { color: white; background: #252932; padding: 8px 12px; border-radius: 6px; text-decoration: none }
+    a:hover, a[aria-current] { background: #235bb9 }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="?demo=textures">Textures</a>
+    <a href="?demo=normals">Normal map</a>
+    <a href="?demo=dice">Dice UVs</a>
+  </nav>
+  <script type="module">
+    const demos = new Map([
+      ['textures', () => import('./Textures/main.js')],
+      ['normals', () => import('./Bumpmaps/main.js')],
+      ['dice', () => import('./UVMapping/main.js')]
+    ])
+    const requested = new URLSearchParams(location.search).get('demo')
+    const active = demos.has(requested) ? requested : 'textures'
+    document.querySelector('a[href="?demo=' + active + '"]').setAttribute('aria-current', 'page')
+    demos.get(active)()
+  </script>
+</body>
+</html>
